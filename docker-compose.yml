@@ -1,0 +1,19 @@
+services:
+  app1:
+    build: ./app
+
+  app2:
+    build: ./app
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx_server
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/static:/usr/share/nginx/html
+      - /dev/null:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app1
+      - app2
